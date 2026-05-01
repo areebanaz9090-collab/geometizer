@@ -1,0 +1,178 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap');
+
+:root {
+    --clr-bg:          #0d0d1a;
+    --clr-surface:     #13122b;
+    --clr-border:      #2e2b6e;
+    --clr-primary:     #818cf8;
+    --clr-primary-dk:  #6366f1;
+    --clr-text:        #e0e7ff;
+    --clr-muted:       #94a3b8;
+    --clr-input-bg:    #0f0e22;
+    --clr-btn-bg:      #6366f1;
+    --clr-btn-hover:   #818cf8;
+    --clr-result:      #a5b4fc;
+    --clr-span:        #ffffff;
+    --clr-error:       #f87171;
+
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-full: 50%;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding-top: 3rem;
+    font-family: 'Montserrat', sans-serif;
+    min-height: 100vh;
+    background: var(--clr-bg);
+    background-image:
+        radial-gradient(ellipse at top left,  #1e1b4b 0%, transparent 50%),
+        radial-gradient(ellipse at top right, #312e81 0%, transparent 45%),
+        radial-gradient(ellipse at bottom,    #0d0d1a 0%, #1a0533 100%);
+    color: var(--clr-text);
+}
+
+#container {
+    border: 1px solid var(--clr-border);
+    background-color: var(--clr-surface);
+    color: var(--clr-text);
+    box-shadow:
+        0 0 0 6px #1e1b4b,
+        0 0 0 7px var(--clr-border),
+        0 20px 60px rgba(99, 102, 241, 0.15);
+    width: 35rem;
+    height: 35rem;
+    border-radius: var(--radius-full);
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+}
+#container h1 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #ffffff;
+    margin-bottom: 0.5rem;
+    text-shadow:
+        0 0 20px rgba(129, 140, 248, 0.8),
+        0 0 40px rgba(99, 102, 241, 0.4);
+}
+
+#description {
+    font-size: 0.85rem;
+    color: #c7d2fe;
+    width: 75%;
+    line-height: 1.7;
+    margin-bottom: 1.25rem;
+    border-top: 1px solid #2e2b6e;
+    border-bottom: 1px solid #2e2b6e;
+    padding: 0.6rem 0;
+    letter-spacing: 0.03em;
+}
+
+#container label {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    color: var(--clr-primary);
+    display: block;
+    margin-bottom: 0.4rem;
+}
+
+input {
+    width: 75%;
+    padding: 0.55rem 0.9rem;
+    background: var(--clr-input-bg);
+    border: 1.5px solid var(--clr-border);
+    border-radius: var(--radius-sm);
+    color: var(--clr-text);
+    font-size: 13px;
+    font-family: 'Montserrat', sans-serif;
+    outline: none;
+    text-align: center;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+input:focus {
+    border-color: var(--clr-primary);
+    box-shadow: 0 0 0 3px #1e1b4b;
+}
+
+input::placeholder {
+    color: #3730a3;
+    font-style: italic;
+}
+
+#btn {
+    margin-top: 1.25rem;
+    padding: 0.55rem 1.75rem;
+    background: var(--clr-btn-bg);
+    color: #ffffff;
+    border: none;
+    border-radius: var(--radius-sm);
+    font-size: 13px;
+    font-weight: 700;
+    font-family: 'Montserrat', sans-serif;
+    letter-spacing: 0.05em;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.15s;
+}
+
+#btn:hover {
+    background: var(--clr-btn-hover);
+    transform: scale(1.06);
+}
+
+#btn:active {
+    transform: scale(0.97);
+}
+
+#para {
+    margin-top: 1.25rem;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--clr-result);
+    line-height: 2;
+}
+
+#para span {
+    color: var(--clr-span);
+    font-weight: 700;
+}
+
+/* ── Responsive ── */
+@media (max-width: 528px) {
+    #container { width: 30rem; height: 30rem; }
+}
+@media (max-width: 478px) {
+    #container { width: 27rem; height: 27rem; }
+    h1 { font-size: 1.2rem; }
+    #description { font-size: 0.78rem; }
+}
+@media (max-width: 417px) {
+    #description { margin-bottom: 0.5rem; }
+}
+@media (max-width: 375px) {
+    #container { width: 23rem; height: 23rem; }
+    #description { font-size: 0.72rem; }
+    #para { margin-top: 0.75rem; }
+}
+@media (max-width: 320px) {
+    #container { width: 20rem; height: 20rem; }
+    #description { font-size: 0.6rem; }
+    h1 { font-size: 1rem; }
+}
